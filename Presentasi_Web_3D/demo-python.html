@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Python Live — LKM Aljabar Linear &amp; Matriks (Kelompok 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root{--concrete:#cfd2d4;--steel:#1b2733;--yellow:#f5c518;--sheet:#fbfbf9;--muted:#586573;--sans:"Archivo",system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--concrete);color:var(--steel);font-family:var(--sans)}
+.top-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 28px;background:var(--yellow);border-bottom:6px solid var(--steel)}
+.top-left{display:flex;align-items:center;gap:16px}
+.back-link{padding:8px 14px;border-radius:6px;background:var(--steel);color:var(--yellow);text-decoration:none;font-size:14px;font-weight:700}
+.back-link:hover{background:#2c3b4a}
+.page-title{margin:0;font-size:19px;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
+.runtime-status{font:500 13px var(--mono);padding:6px 12px;border-radius:6px;background:rgba(27,39,51,.12)}
+.runtime-status.is-ready{background:var(--steel);color:var(--yellow)}
+.workspace{flex:1;display:flex;flex-direction:column;gap:16px;padding:22px 28px 30px;max-width:1440px;width:100%;margin:0 auto}
+.script-tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tab-group,.action-group{display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{padding:9px 14px;border:2px solid var(--steel);border-radius:6px;background:transparent;color:var(--steel);font:500 13px var(--mono);cursor:pointer}
+.tab-btn:hover{background:rgba(27,39,51,.08)}
+.tab-btn.is-active{background:var(--steel);color:var(--yellow)}
+.btn-reset{padding:9px 14px;border:2px solid var(--steel);border-radius:6px;background:transparent;color:var(--steel);font:700 14px var(--sans);cursor:pointer}
+.btn-run{padding:10px 22px;border:2px solid var(--steel);border-radius:6px;background:var(--yellow);color:var(--steel);font:800 14px var(--sans);cursor:pointer}
+.btn-run:hover:not(:disabled){background:#ffd84a}
+.btn-run:disabled{opacity:.5;cursor:not-allowed}
+.split-panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;min-height:520px}
+.pane{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:var(--sheet);border-bottom:8px solid var(--steel);box-shadow:0 0 0 1px rgba(27,39,51,.25)}
+.pane-head{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:#e8ebed;font-size:13px;font-weight:700}
+.code-editor{flex:1;width:100%;min-height:460px;padding:18px;border:none;outline:none;resize:none;background:var(--steel);color:#e6ebef;font:14px/1.6 var(--mono);tab-size:4}
+.output-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px;overflow-y:auto;max-height:620px}
+.terminal-out{margin:0;font:14px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word}
+.terminal-err{color:#d9391f}
+.charts-wrap{display:grid;grid-template-columns:1fr;gap:12px}
+.charts-wrap img{width:100%;border-radius:6px;border:1px solid #d5d8da;background:#fff}
+@media(max-width:900px){.split-panes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-left">
+      <a class="back-link" href="./index.html">← Kembali ke Canvas 3D</a>
+      <h1 class="page-title">Demo Python Live (Progres 3 &amp; 4)</h1>
+    </div>
+    <div id="runtime-status" class="runtime-status">Memuat Python + NumPy (Pyodide)...</div>
+  </header>
+
+  <main class="workspace">
+    <div class="script-tabs">
+      <div id="tab-group" class="tab-group"></div>
+      <div class="action-group">
+        <button id="btn-reset" class="btn-reset" type="button">Reset Kode Asli</button>
+        <button id="btn-run" class="btn-run" type="button" disabled>▶ Jalankan Python</button>
+      </div>
+    </div>
+
+    <div class="split-panes">
+      <section class="pane">
+        <div class="pane-head">
+          <span id="editor-filename">03_progres_3_lengkap.py</span>
+          <span>Bisa diedit langsung sebelum dijalankan</span>
+        </div>
+        <textarea id="code-editor" class="code-editor" spellcheck="false"></textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <span>Terminal Output &amp; Grafik</span>
+          <span id="exec-time">Siap</span>
+        </div>
+        <div class="output-body">
+          <pre id="terminal-out" class="terminal-out">Menunggu runtime Python siap...</pre>
+          <div id="charts-wrap" class="charts-wrap"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js"></script>
+  <script type="module" src="./demo-python.js"></script>
+</body>
+</html>

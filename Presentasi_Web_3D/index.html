@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentasi 3D — LKM Aljabar Linear &amp; Matriks (Kelompok 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Full-viewport 3D WebGL Stage -->
+  <canvas id="webgl-stage" aria-label="Panggung 3D Interaktif"></canvas>
+
+  <!-- Crisp 1:1 Native-Resolution Presentation Sheet (Left) -->
+  <main class="sheet-wrap">
+    <article id="board-sheet" class="board-3d" aria-live="polite"></article>
+  </main>
+
+  <div class="progress"><div id="progress-fill"></div></div>
+  <header class="hud">
+    <div class="hud-brand">Aljabar Linear dan Matriks, Kelompok 3</div>
+    <div class="hud-count" id="hud-count">1 / 5</div>
+  </header>
+  <div class="hint"><kbd>←</kbd> <kbd>→</kbd> pindah, <kbd>F</kbd> layar penuh, seret untuk memutar</div>
+  <div class="eq" id="eq"><span class="eq-k">Perkalian matriks berjalan: K = P × A</span><span id="eq-text"></span></div>
+  <!-- Station Switcher -->
+  <nav class="station-bar" aria-label="Navigasi Materi">
+    <button id="btn-prev" class="bar-btn" type="button" aria-label="Bagian sebelumnya">←</button>
+    <div id="station-list" class="station-list"></div>
+    <button id="btn-next" class="bar-btn" type="button" aria-label="Bagian berikutnya">→</button>
+    <span class="bar-sep" aria-hidden="true"></span>
+    <button id="btn-reset" class="bar-btn bar-text-btn" type="button">Reset sudut</button>
+    <button id="btn-full" class="bar-btn bar-text-btn" type="button">Layar penuh</button>
+    <a class="bar-btn bar-demo-link" href="./demo-python.html">Demo Python</a>
+  </nav>
+
+  <!-- Scroll track for smooth scrollytelling -->
+  <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
